@@ -5,229 +5,324 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agus Nur Iman | Link</title>
   <meta name="description" content="Agus Nur Iman: teknisi workshop, IT support, dan pengembang aplikasi web di Banjarmasin.">
-  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0c0c0c">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --line: rgba(0, 0, 0, .08);
-      --accent: #0071e3;
-      --accent-ink: #ffffff;
-      --radius: 18px;
-      --ease: cubic-bezier(.25, .1, .25, 1);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #000000;
-        --surface: #1c1c1e;
-        --text: #f5f5f7;
-        --muted: #a1a1a6;
-        --line: rgba(255, 255, 255, .10);
-        --accent: #0a68d6;
-      }
+      --bg: #0c0c0c;
+      --surface: #161616;
+      --text: #f4f1ea;
+      --muted: #8d877b;
+      --line: rgba(244, 241, 234, .12);
+      --gold: #e3ad3a;
+      --gold-ink: #120e04;
+      --ease: cubic-bezier(.22, 1, .36, 1);
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.47;
-      letter-spacing: -.011em;
+      line-height: 1.45;
     }
     main {
-      max-width: 440px;
+      max-width: 560px;
       margin: 0 auto;
-      padding: 72px 22px 56px;
+      padding: 28px 22px 56px;
+      position: relative;
     }
 
-    /* Header */
-    .avatar {
-      width: 88px; height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #1d1d1f, #515154);
-      color: #fff;
-      display: grid; place-items: center;
-      font-size: 1.9rem; font-weight: 600; letter-spacing: -.02em;
-      margin: 0 auto 22px;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 650;
-      letter-spacing: -.025em;
-      line-height: 1.1;
-      margin: 0 0 10px;
-      text-align: center;
-    }
-    .headline {
+    /* Top bar */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .74rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: .98rem;
-      text-align: center;
-      margin: 0 0 6px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
     }
-    .place {
+    .top b { color: var(--gold); font-weight: 600; }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; }
+    .hero h1 {
+      font-size: clamp(3.2rem, 15vw, 5.2rem);
+      font-weight: 800;
+      line-height: .92;
+      letter-spacing: -.045em;
+      margin: 0;
+    }
+    .hero h1 .gold { color: var(--gold); }
+    .lede {
+      font-size: 1.02rem;
       color: var(--muted);
-      font-size: .86rem;
-      text-align: center;
-      margin: 0 0 36px;
+      margin: 26px 0 0;
+      max-width: 36ch;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .meta strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      font-size: .92rem;
+      margin-bottom: 2px;
     }
 
     .status {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      justify-content: center;
-      text-align: center;
-      background: var(--surface);
+      margin-top: 28px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 9px 16px;
-      font-size: .84rem;
+      padding: 8px 14px;
+      font-size: .82rem;
       color: var(--text);
-      margin: 0 auto 36px;
-      max-width: 100%;
     }
     .status .dot {
-      flex: none;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #30d158;
-      box-shadow: 0 0 0 3px rgba(48, 209, 88, .18);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(227, 173, 58, .18);
     }
 
-    /* Section label */
-    h2 {
-      font-size: .78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      color: var(--muted);
-      margin: 36px 4px 10px;
-    }
-
-    /* Cards */
-    .group {
-      background: var(--surface);
-      border-radius: var(--radius);
+    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+    .chips li {
       border: 1px solid var(--line);
-      overflow: hidden;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: .8rem;
+      color: var(--text);
     }
-    a.card {
+
+    /* Section */
+    h2 {
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 44px 0 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    h2 span { color: var(--gold); }
+
+    /* Link rows */
+    .list { border-top: 1px solid var(--line); }
+    a.row {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 16px 18px;
+      padding: 20px 2px;
+      border-bottom: 1px solid var(--line);
       color: var(--text);
       text-decoration: none;
-      transition: background-color .25s var(--ease);
-      position: relative;
+      overflow: hidden;
+      transition: padding .35s var(--ease), color .25s var(--ease);
     }
-    a.card + a.card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 18px; right: 0;
-      height: 1px;
-      background: var(--line);
+    a.row:hover { padding-left: 12px; color: var(--gold); }
+    a.row:active { transform: scale(.985); }
+    a.row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .row-title {
+      font-size: clamp(1.4rem, 5.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.1;
     }
-    a.card:hover { background: rgba(127, 127, 127, .07); }
-    a.card:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-      border-radius: var(--radius);
-    }
-    .card-text strong {
+    .row-sub {
       display: block;
-      font-size: 1.02rem;
-      font-weight: 560;
-      letter-spacing: -.016em;
-    }
-    .card-text span {
-      display: block;
+      font-size: .82rem;
       color: var(--muted);
-      font-size: .87rem;
-      margin-top: 2px;
+      font-weight: 400;
+      letter-spacing: 0;
+      margin-top: 4px;
     }
-    .chev {
+    .arrow {
       flex: none;
-      width: 8px; height: 14px;
-      color: var(--muted);
-      opacity: .7;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+      transition: background-color .3s var(--ease), border-color .3s var(--ease), transform .35s var(--ease);
+    }
+    .arrow svg { width: 16px; height: 16px; }
+    a.row:hover .arrow {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+      transform: rotate(-45deg);
     }
 
     /* Primary CTA */
-    a.card.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-radius: var(--radius);
+    a.row.primary {
       border: 0;
-      margin-bottom: 0;
+      background: var(--gold);
+      color: var(--gold-ink);
+      border-radius: 18px;
+      padding: 22px 22px;
+      margin-top: 36px;
     }
-    a.card.primary + a.card::before { display: none; }
-    a.card.primary:hover { background: var(--accent); filter: brightness(1.06); }
-    a.card.primary .card-text span { color: rgba(255, 255, 255, .92); }
-    a.card.primary .chev { color: #fff; opacity: .9; }
-    .stack > * + * { margin-top: 10px; }
+    a.row.primary:hover { color: var(--gold-ink); padding-left: 22px; filter: brightness(1.05); }
+    a.row.primary .arrow { border-color: rgba(18, 14, 4, .35); }
+    a.row.primary:hover .arrow { background: var(--gold-ink); border-color: var(--gold-ink); color: var(--gold); }
+    a.row.primary .row-sub { color: rgba(18, 14, 4, .7); }
+
+    /* Icons inside Konten rows */
+    .ico {
+      flex: none;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: grid; place-items: center;
+      margin-right: 14px;
+    }
+    .ico svg { width: 20px; height: 20px; }
+    .row-main { display: flex; align-items: center; min-width: 0; flex: 1; }
 
     footer {
-      margin-top: 48px;
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: .74rem;
       color: var(--muted);
-      font-size: .78rem;
-      text-align: center;
+      letter-spacing: .04em;
     }
 
+    /* Ripple */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: rgba(244, 241, 234, .18);
+      pointer-events: none;
+      animation: ripple .7s var(--ease) forwards;
+    }
+    a.row.primary .ripple { background: rgba(18, 14, 4, .18); }
+    @keyframes ripple { to { transform: scale(3); opacity: 0; } }
+
+    /* Reveal on load */
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--ease) forwards; }
+    .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rise { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 <main>
-  <div class="avatar" aria-hidden="true">AN</div>
-  <h1>Agus Nur Iman</h1>
-  <p class="headline">AI Research &amp; B2B SaaS Specialist · IT Support &amp; Perbaikan ATM · Pengembang Aplikasi Web</p>
-  <p class="place">Banjarmasin, Kalimantan Selatan</p>
-  <p class="status"><span class="dot" aria-hidden="true"></span>Saat ini: merapikan portofolio, membuka peluang kerja remote, dan menerima proyek klien</p>
-
-  <div class="stack">
-    <div class="group">
-      <a class="card primary" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">
-        <span class="card-text"><strong>LinkedIn</strong><span>Pengalaman kerja dan jaringan profesional</span></span>
-        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-    <h2>Proyek</h2>
-    <div class="group">
-      <a class="card" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-        <span class="card-text"><strong>Scrcpy Wireless Manager</strong><span>Aplikasi desktop untuk kelola Android nirkabel (Tauri v2, Vue 3)</span></span>
-        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="card" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-        <span class="card-text"><strong>Yomu</strong><span>Pembaca manga Android, fork dari Mihon</span></span>
-        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-
-    <h2>Kontak &amp; kerja sama</h2>
-    <div class="group">
-      <a class="card" href="mailto:imnnra@gmail.com">
-        <span class="card-text"><strong>Email</strong><span>imnnra@gmail.com</span></span>
-        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="card" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">
-        <span class="card-text"><strong>WhatsApp</strong><span>Diskusi kebutuhan perbaikan, IT, atau aplikasi</span></span>
-        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
+  <div class="top rise">
+    <span>Agus Nur Iman</span>
+    <b>● Tersedia</b>
   </div>
 
-  <footer>© 2026 Agus Nur Iman</footer>
+  <section class="hero">
+    <h1 class="rise d1">Agus<br><span class="gold">Nur Iman</span></h1>
+    <p class="lede rise d2">AI Research &amp; B2B SaaS Specialist · IT Support &amp; Perbaikan ATM · Pengembang Aplikasi Web</p>
+
+    <div class="meta rise d3">
+      <div><strong>Lokasi</strong>Banjarmasin, Kalimantan Selatan</div>
+      <div><strong>Kontak</strong>imnnra@gmail.com</div>
+    </div>
+
+    <p class="status rise d3"><span class="dot" aria-hidden="true"></span>Saat ini aktif membuat konten di YouTube, TikTok, Instagram, dan Facebook</p>
+
+    <ul class="chips rise d4" aria-label="Terbuka untuk">
+      <li>Kerja full-time</li>
+      <li>Remote</li>
+      <li>Freelance &amp; proyek klien</li>
+      <li>IT support &amp; perbaikan ATM</li>
+      <li>Aplikasi web</li>
+    </ul>
+  </section>
+
+  <a class="row primary rise d4" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">
+    <span class="row-main"><span class="row-title">LinkedIn<span class="row-sub">Pengalaman kerja dan jaringan profesional</span></span></span>
+    <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+
+  <h2 class="rise d4"><span>Konten</span><span>04</span></h2>
+  <div class="list rise d4">
+    <a class="row" href="https://www.youtube.com/@HaiHistory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
+      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><span class="row-title">YouTube<span class="row-sub">@HaiHistory</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="row" href="https://www.tiktok.com/@hyhstory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
+      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.1 4.2 4.6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="row-title">TikTok<span class="row-sub">@hyhstory</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="row" href="https://www.instagram.com/hy.history/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
+      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="row-title">Instagram<span class="row-sub">@hy.history</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="row" href="https://web.facebook.com/profile.php?id=61597615502358&amp;utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
+      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8.1v3h2.5V21z" fill="currentColor"/></svg></span><span class="row-title">Facebook<span class="row-sub">Hy History</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+
+  <h2 class="rise d4"><span>Proyek</span><span>02</span></h2>
+  <div class="list rise d4">
+    <a class="row" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
+      <span class="row-main"><span class="row-title">Scrcpy Wireless Manager<span class="row-sub">Aplikasi desktop untuk kelola Android nirkabel (Tauri v2, Vue 3)</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="row" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
+      <span class="row-main"><span class="row-title">Yomu<span class="row-sub">Pembaca manga Android, fork dari Mihon</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+
+  <h2 class="rise d4"><span>Kontak &amp; kerja sama</span><span>02</span></h2>
+  <div class="list rise d4">
+    <a class="row" href="mailto:imnnra@gmail.com">
+      <span class="row-main"><span class="row-title">Email<span class="row-sub">imnnra@gmail.com</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a class="row" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">
+      <span class="row-main"><span class="row-title">WhatsApp<span class="row-sub">Diskusi kebutuhan perbaikan, IT, atau aplikasi</span></span></span>
+      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+
+  <footer>
+    <span>© 2026 Agus Nur Iman</span>
+    <span>Banjarmasin</span>
+  </footer>
 </main>
+<script>
+  document.querySelectorAll('a.row').forEach(function (el) {
+    el.addEventListener('pointerdown', function (e) {
+      var r = el.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 1.1;
+      var s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.width = s.style.height = size + 'px';
+      s.style.left = (e.clientX - r.left - size / 2) + 'px';
+      s.style.top = (e.clientY - r.top - size / 2) + 'px';
+      el.appendChild(s);
+      setTimeout(function () { s.remove(); }, 720);
+    });
+  });
+</script>
 </body>
 </html>
