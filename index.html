@@ -77,6 +77,29 @@
       margin: 0 0 36px;
     }
 
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: .84rem;
+      color: var(--text);
+      margin: 0 auto 36px;
+      max-width: 100%;
+    }
+    .status .dot {
+      flex: none;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 0 3px rgba(48, 209, 88, .18);
+    }
+
     /* Section label */
     h2 {
       font-size: .78rem;
@@ -169,6 +192,7 @@
   <h1>Agus Nur Iman</h1>
   <p class="headline">AI Research &amp; B2B SaaS Specialist · IT Support &amp; Perbaikan ATM · Pengembang Aplikasi Web</p>
   <p class="place">Banjarmasin, Kalimantan Selatan</p>
+  <p class="status"><span class="dot" aria-hidden="true"></span>Saat ini: merapikan portofolio, membuka peluang kerja remote, dan menerima proyek klien</p>
 
   <div class="stack">
     <div class="group">
