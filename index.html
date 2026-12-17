@@ -5,49 +5,203 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agus Nur Iman | Link</title>
   <meta name="description" content="Agus Nur Iman: teknisi workshop, IT support, dan pengembang aplikasi web di Banjarmasin.">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <style>
-    :root { --bg:#0f1115; --card:#181b22; --line:#262b36; --text:#e8eaf0; --muted:#9aa3b2; --accent:#4f8cff; }
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: rgba(0, 0, 0, .08);
+      --accent: #0071e3;
+      --accent-ink: #ffffff;
+      --radius: 18px;
+      --ease: cubic-bezier(.25, .1, .25, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --line: rgba(255, 255, 255, .10);
+        --accent: #0a68d6;
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
-    main { max-width: 520px; margin: 0 auto; padding: 48px 20px 64px; }
-    h1 { font-size: 1.6rem; margin: 0 0 6px; }
-    .headline { color: var(--muted); margin: 0 0 4px; }
-    .place { color: var(--muted); font-size: .9rem; margin: 0 0 28px; }
-    h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 28px 0 10px; }
-    a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; color:var(--text); text-decoration:none; }
-    a.card:hover { border-color: var(--accent); }
-    a.card strong { display:block; font-size: 1rem; }
-    a.card span { color: var(--muted); font-size: .88rem; }
-    a.primary { border-color: var(--accent); }
-    footer { margin-top: 36px; color: var(--muted); font-size: .8rem; text-align: center; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.47;
+      letter-spacing: -.011em;
+    }
+    main {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 72px 22px 56px;
+    }
+
+    /* Header */
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1d1d1f, #515154);
+      color: #fff;
+      display: grid; place-items: center;
+      font-size: 1.9rem; font-weight: 600; letter-spacing: -.02em;
+      margin: 0 auto 22px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+    .headline {
+      color: var(--muted);
+      font-size: .98rem;
+      text-align: center;
+      margin: 0 0 6px;
+    }
+    .place {
+      color: var(--muted);
+      font-size: .86rem;
+      text-align: center;
+      margin: 0 0 36px;
+    }
+
+    /* Section label */
+    h2 {
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin: 36px 4px 10px;
+    }
+
+    /* Cards */
+    .group {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    a.card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background-color .25s var(--ease);
+      position: relative;
+    }
+    a.card + a.card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 18px; right: 0;
+      height: 1px;
+      background: var(--line);
+    }
+    a.card:hover { background: rgba(127, 127, 127, .07); }
+    a.card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: var(--radius);
+    }
+    .card-text strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 560;
+      letter-spacing: -.016em;
+    }
+    .card-text span {
+      display: block;
+      color: var(--muted);
+      font-size: .87rem;
+      margin-top: 2px;
+    }
+    .chev {
+      flex: none;
+      width: 8px; height: 14px;
+      color: var(--muted);
+      opacity: .7;
+    }
+
+    /* Primary CTA */
+    a.card.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: var(--radius);
+      border: 0;
+      margin-bottom: 0;
+    }
+    a.card.primary + a.card::before { display: none; }
+    a.card.primary:hover { background: var(--accent); filter: brightness(1.06); }
+    a.card.primary .card-text span { color: rgba(255, 255, 255, .92); }
+    a.card.primary .chev { color: #fff; opacity: .9; }
+    .stack > * + * { margin-top: 10px; }
+
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
 <main>
+  <div class="avatar" aria-hidden="true">AN</div>
   <h1>Agus Nur Iman</h1>
   <p class="headline">AI Research &amp; B2B SaaS Specialist · IT Support &amp; Perbaikan ATM · Pengembang Aplikasi Web</p>
   <p class="place">Banjarmasin, Kalimantan Selatan</p>
 
-  <h2>Mulai di sini</h2>
-  <a class="card primary" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">
-    <strong>LinkedIn</strong><span>Pengalaman kerja dan jaringan profesional</span>
-  </a>
+  <div class="stack">
+    <div class="group">
+      <a class="card primary" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">
+        <span class="card-text"><strong>LinkedIn</strong><span>Pengalaman kerja dan jaringan profesional</span></span>
+        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
 
-  <h2>Proyek</h2>
-  <a class="card" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-    <strong>Scrcpy Wireless Manager</strong><span>Aplikasi desktop untuk kelola Android nirkabel (Tauri v2, Vue 3)</span>
-  </a>
-  <a class="card" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-    <strong>Yomu</strong><span>Pembaca manga Android, fork dari Mihon</span>
-  </a>
+    <h2>Proyek</h2>
+    <div class="group">
+      <a class="card" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
+        <span class="card-text"><strong>Scrcpy Wireless Manager</strong><span>Aplikasi desktop untuk kelola Android nirkabel (Tauri v2, Vue 3)</span></span>
+        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="card" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
+        <span class="card-text"><strong>Yomu</strong><span>Pembaca manga Android, fork dari Mihon</span></span>
+        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
 
-  <h2>Kontak &amp; kerja sama</h2>
-  <a class="card primary" href="mailto:imnnra@gmail.com">
-    <strong>Email</strong><span>imnnra@gmail.com</span>
-  </a>
-  <a class="card" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">
-    <strong>WhatsApp</strong><span>Diskusi kebutuhan perbaikan, IT, atau aplikasi</span>
-  </a>
+    <h2>Kontak &amp; kerja sama</h2>
+    <div class="group">
+      <a class="card" href="mailto:imnnra@gmail.com">
+        <span class="card-text"><strong>Email</strong><span>imnnra@gmail.com</span></span>
+        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="card" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">
+        <span class="card-text"><strong>WhatsApp</strong><span>Diskusi kebutuhan perbaikan, IT, atau aplikasi</span></span>
+        <svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
 
   <footer>© 2026 Agus Nur Iman</footer>
 </main>
