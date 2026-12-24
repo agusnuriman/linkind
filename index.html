@@ -2,331 +2,529 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agus Nur Iman | Link</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agus Nur Iman | Portofolio</title>
   <meta name="description" content="Agus Nur Iman: teknisi workshop, IT support, dan pengembang aplikasi web di Banjarmasin.">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#0f1621">
+  <meta property="og:title" content="Agus Nur Iman | Portofolio">
+  <meta property="og:description" content="Teknisi workshop, IT support, dan pengembang aplikasi web di Banjarmasin.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agusnuriman.github.io/linkind/">
+  <meta property="og:image" content="https://agusnuriman.github.io/linkind/assets/og.png">
+  <link rel="icon" type="image/png" href="assets/ikon.png">
+  <link rel="preload" href="assets/jersey15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Jersey 15"; src: url(assets/jersey15.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url(assets/figtree.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
     :root {
-      --bg: #0c0c0c;
-      --surface: #161616;
-      --text: #f4f1ea;
-      --muted: #8d877b;
-      --line: rgba(244, 241, 234, .12);
-      --gold: #e3ad3a;
-      --gold-ink: #120e04;
-      --ease: cubic-bezier(.22, 1, .36, 1);
+      --bg: #0f1621;
+      --surface: #18222f;
+      --line: #2b3a49;
+      --text: #ece6d8;
+      --muted: #a3afb8;
+      --gold: #e8b95f;
+      --gold-dark: #a97c2f;
+      --ink: #171204;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      --pixel: "Jersey 15", ui-monospace, monospace;
+      --px: 4px;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.45;
-    }
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 28px 22px 56px;
-      position: relative;
-    }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+    a { color: inherit; }
+    p { margin: 0; }
+    img, canvas { display: block; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--gold); color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 8px; }
+    .wrap { width: min(1080px, 100% - 44px); margin-inline: auto; }
+    .muted { color: var(--muted); }
+    h1, h2, h3 { font-family: var(--pixel); font-weight: 400; margin: 0; line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(2.6rem, 6vw, 3.8rem); }
+    section { padding-block: clamp(64px, 10vw, 112px); }
 
-    /* Top bar */
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: .74rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
+    /* Tombol 8-bit: tepi dari bayangan keras, turun satu piksel besar saat ditekan. */
+    .btn {
+      --face: var(--surface); --edge: var(--line); --shade: #111a25;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 48px; padding: 10px 20px; margin: var(--px); border: 0; cursor: pointer;
+      background: var(--face); color: var(--text);
+      font: 400 1.4rem/1.1 var(--pixel); text-decoration: none;
+      box-shadow: 0 calc(var(--px) * -1) 0 var(--edge), 0 var(--px) 0 var(--edge), calc(var(--px) * -1) 0 0 var(--edge), var(--px) 0 0 var(--edge), inset 0 calc(var(--px) * -1) 0 var(--shade);
+      transition: transform 120ms var(--ease-out), background-color 160ms ease, box-shadow 120ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
     }
-    .top b { color: var(--gold); font-weight: 600; }
+    .btn.gold { --face: var(--gold); --edge: #5e451a; --shade: var(--gold-dark); color: var(--ink); }
+    .btn .px { transition: transform 180ms var(--ease-out); }
+    .btn:active { transform: translateY(var(--px)); box-shadow: 0 calc(var(--px) * -1) 0 var(--edge), 0 0 0 var(--edge), calc(var(--px) * -1) 0 0 var(--edge), var(--px) 0 0 var(--edge), inset 0 var(--px) 0 var(--shade); }
+    .px { flex: none; width: 20px; height: 20px; fill: currentColor; shape-rendering: crispEdges; }
 
-    /* Hero */
-    .hero { padding: 56px 0 36px; }
-    .hero h1 {
-      font-size: clamp(3.2rem, 15vw, 5.2rem);
-      font-weight: 800;
-      line-height: .92;
-      letter-spacing: -.045em;
-      margin: 0;
-    }
-    .hero h1 .gold { color: var(--gold); }
-    .lede {
-      font-size: 1.02rem;
-      color: var(--muted);
-      margin: 26px 0 0;
-      max-width: 36ch;
-    }
-    .meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 28px;
-      font-size: .8rem;
-      color: var(--muted);
-    }
-    .meta strong {
-      display: block;
-      color: var(--text);
-      font-weight: 600;
-      font-size: .92rem;
-      margin-bottom: 2px;
-    }
+    /* Bilah atas */
+    .top { position: absolute; inset: 0 0 auto; z-index: 3; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+    .ada { display: inline-flex; align-items: center; gap: 10px; font-size: .95rem; white-space: nowrap; }
+    .ada i { width: 8px; height: 8px; background: #8fd0a4; }
+    .top .btn { font-size: 1.25rem; min-height: 44px; padding: 8px 14px; }
 
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 28px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: .82rem;
-      color: var(--text);
-    }
-    .status .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(227, 173, 58, .18);
-    }
+    /* Pembuka */
+    .hero { position: relative; isolation: isolate; min-height: clamp(760px, 100svh, 860px); padding: 112px 0 0; overflow: hidden; }
+    #sungai { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+    .hero h1 { font-size: clamp(5rem, 14vw, 9.5rem); line-height: .8; }
+    .hero h1 span { color: var(--gold); }
+    .hero .lede { max-width: 40ch; margin-top: 20px; font-size: clamp(1.0625rem, 2vw, 1.2rem); }
+    .aksi { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px -4px 0; }
 
-    .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
-    .chips li {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: .8rem;
-      color: var(--text);
-    }
+    /* Proyek */
+    .proyek { display: grid; gap: 56px 32px; margin-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kartu.besar { grid-column: 1 / -1; display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: center; }
+    .layar { position: relative; margin: var(--px); background: var(--surface); box-shadow: 0 calc(var(--px) * -1) 0 var(--line), 0 var(--px) 0 var(--line), calc(var(--px) * -1) 0 0 var(--line), var(--px) 0 0 var(--line); transition: transform 220ms var(--ease-out); }
+    .layar img { width: 100%; height: auto; }
+    .layar canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+    .kartu h3 { font-size: 2.2rem; }
+    .kartu.besar h3 { font-size: clamp(3rem, 6vw, 4.4rem); color: var(--gold); }
+    .kartu:not(.besar) h3 { margin-top: 24px; }
+    .kartu p { margin-top: 12px; max-width: 52ch; }
+    .kartu .alat { font-size: .95rem; color: var(--muted); }
+    .kartu .btn { margin-top: 24px; }
 
-    /* Section */
-    h2 {
-      font-size: .74rem;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 44px 0 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    h2 span { color: var(--gold); }
+    /* Teks berjalan */
+    .jalan { overflow: hidden; background: var(--surface); box-shadow: 0 calc(var(--px) * -1) 0 var(--line), 0 var(--px) 0 var(--line); }
+    .rel { display: flex; width: max-content; }
+    .rel ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 18px 0; font: 400 1.7rem/1 var(--pixel); }
+    .rel li { display: flex; align-items: center; white-space: nowrap; }
+    .rel li::after { content: ""; width: 8px; height: 8px; margin-inline: 24px; background: var(--gold); }
 
-    /* Link rows */
-    .list { border-top: 1px solid var(--line); }
-    a.row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 2px;
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-      text-decoration: none;
-      overflow: hidden;
-      transition: padding .35s var(--ease), color .25s var(--ease);
-    }
-    a.row:hover { padding-left: 12px; color: var(--gold); }
-    a.row:active { transform: scale(.985); }
-    a.row:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .row-title {
-      font-size: clamp(1.4rem, 5.5vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: -.03em;
-      line-height: 1.1;
-    }
-    .row-sub {
-      display: block;
-      font-size: .82rem;
-      color: var(--muted);
-      font-weight: 400;
-      letter-spacing: 0;
-      margin-top: 4px;
-    }
-    .arrow {
-      flex: none;
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      display: grid; place-items: center;
-      transition: background-color .3s var(--ease), border-color .3s var(--ease), transform .35s var(--ease);
-    }
-    .arrow svg { width: 16px; height: 16px; }
-    a.row:hover .arrow {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--gold-ink);
-      transform: rotate(-45deg);
-    }
+    /* Pengalaman */
+    .kerja { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px 72px; margin-top: 40px; }
+    .angka { margin: 0; display: grid; gap: 28px; align-content: start; }
+    .angka div { display: grid; grid-template-columns: 4.6ch 1fr; font-size: 1rem; align-items: center; gap: 0 18px; }
+    .angka dt { order: 2; line-height: 1.45; }
+    .angka dd { margin: 0; font: 400 clamp(3.4rem, 7vw, 4.8rem)/.9 var(--pixel); color: var(--gold); font-variant-numeric: tabular-nums; }
+    .angka div { grid-template-columns: clamp(8rem, 17vw, 10.5rem) 1fr; }
+    .riwayat { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+    .riwayat h3 { font-size: 1.8rem; }
+    .riwayat p { margin-top: 6px; }
 
-    /* Primary CTA */
-    a.row.primary {
-      border: 0;
-      background: var(--gold);
-      color: var(--gold-ink);
-      border-radius: 18px;
-      padding: 22px 22px;
-      margin-top: 36px;
+    /* Konten */
+    .kanal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 36px 0 0; padding: 0; list-style: none; }
+    .kanal .btn { display: flex; justify-content: flex-start; gap: 18px; padding: 18px 20px; font-size: 1.7rem; }
+    .kanal .btn > .px:first-child { width: 32px; height: 32px; color: var(--gold); }
+    .kanal small { display: block; margin-top: 4px; font: 400 .98rem/1.3 "Figtree", system-ui, sans-serif; color: var(--muted); }
+    .kanal .panah { margin-left: auto; }
+
+    /* Kontak */
+    .kontak { padding-top: 24px; }
+    .kontak p { max-width: 54ch; margin-top: 16px; }
+    footer { border-top: var(--px) solid var(--line); padding-block: 24px; font-size: .95rem; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; }
+
+    /* Bekantan dan percikan */
+    #bekantan { position: fixed; left: 0; top: 0; z-index: 20; width: 66px; height: 78px; pointer-events: none; image-rendering: pixelated; will-change: transform; }
+    .bit { position: fixed; left: 0; top: 0; z-index: 21; width: 6px; height: 6px; pointer-events: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { --face: #223041; }
+      .btn.gold:hover { --face: #f3cb7b; }
+      .btn:hover .panah { transform: translateX(5px); }
+      .btn:hover .turun { transform: translateY(4px); }
+      .kartu:hover .layar { transform: translateY(-6px); }
     }
-    a.row.primary:hover { color: var(--gold-ink); padding-left: 22px; filter: brightness(1.05); }
-    a.row.primary .arrow { border-color: rgba(18, 14, 4, .35); }
-    a.row.primary:hover .arrow { background: var(--gold-ink); border-color: var(--gold-ink); color: var(--gold); }
-    a.row.primary .row-sub { color: rgba(18, 14, 4, .7); }
-
-    /* Icons inside Konten rows */
-    .ico {
-      flex: none;
-      width: 44px; height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      display: grid; place-items: center;
-      margin-right: 14px;
+    @media (max-width: 760px) {
+      .proyek, .kartu.besar, .kerja { grid-template-columns: minmax(0, 1fr); }
+      .kartu.besar { gap: 24px; }
+      .hero { padding-top: 104px; }
     }
-    .ico svg { width: 20px; height: 20px; }
-    .row-main { display: flex; align-items: center; min-width: 0; flex: 1; }
-
-    footer {
-      margin-top: 56px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      font-size: .74rem;
-      color: var(--muted);
-      letter-spacing: .04em;
-    }
-
-    /* Ripple */
-    .ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      background: rgba(244, 241, 234, .18);
-      pointer-events: none;
-      animation: ripple .7s var(--ease) forwards;
-    }
-    a.row.primary .ripple { background: rgba(18, 14, 4, .18); }
-    @keyframes ripple { to { transform: scale(3); opacity: 0; } }
-
-    /* Reveal on load */
-    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--ease) forwards; }
-    .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
+    @media (max-width: 520px) { .kanal { grid-template-columns: minmax(0, 1fr); } }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .rise { opacity: 1; transform: none; }
+      .btn, .btn .px, .layar { transition: background-color 160ms ease; }
+      .btn:hover .px, .kartu:hover .layar { transform: none !important; }
+      .rel { width: auto; }
+      .rel ul { flex-wrap: wrap; row-gap: 14px; padding-inline: 22px; }
+      .rel ul + ul { display: none; }
     }
   </style>
 </head>
 <body>
+<header class="top">
+  <div class="wrap">
+    <span class="ada"><i aria-hidden="true"></i>Tersedia untuk kerja</span>
+    <button class="btn" id="jeda" type="button" aria-pressed="false" hidden>Jeda animasi</button>
+  </div>
+</header>
+
 <main>
-  <div class="top rise">
-    <span>Agus Nur Iman</span>
-    <b>● Tersedia</b>
+  <div class="hero">
+    <canvas id="sungai" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 id="nama">Agus<br><span>Nur Iman</span></h1>
+      <p class="lede">Teknisi IT support dan perbaikan perangkat di Banjarmasin. Saya memperbaiki ATM, komputer, dan jaringan, juga membangun aplikasi web.</p>
+      <div class="aksi">
+        <a class="btn gold" href="#proyek">Lihat proyek <svg class="px turun" data-px="turun" aria-hidden="true"></svg></a>
+        <a class="btn" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">LinkedIn <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+      </div>
+    </div>
   </div>
 
-  <section class="hero">
-    <h1 class="rise d1">Agus<br><span class="gold">Nur Iman</span></h1>
-    <p class="lede rise d2">IT Support &amp; Perbaikan Perangkat · Teknisi ATM, Komputer &amp; Jaringan · Pengembang Aplikasi Web</p>
-
-    <div class="meta rise d3">
-      <div><strong>Lokasi</strong>Banjarmasin, Kalimantan Selatan</div>
-      <div><strong>Kontak</strong>imnnra@gmail.com</div>
+  <section id="proyek">
+    <div class="wrap">
+      <h2>Proyek</h2>
+      <div class="proyek">
+        <article class="kartu besar">
+          <div class="layar"><img src="assets/gonip.webp" width="1180" height="740" alt="Halaman ujian GoNIP: soal pilihan ganda di kiri dan navigasi 110 nomor soal di kanan"></div>
+          <div>
+            <h3>GoNIP</h3>
+            <p>Simulasi ujian SKD CPNS dengan 1.100 soal dalam 10 paket. Waktu ujian dihitung di server, dan hasilnya dievaluasi per bagian.</p>
+            <p class="alat">Next.js, TypeScript, PostgreSQL</p>
+            <a class="btn gold" href="https://gonip.vercel.app/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">Buka GoNIP <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+          </div>
+        </article>
+        <article class="kartu">
+          <div class="layar"><img src="assets/scrcpy.webp" width="540" height="350" loading="lazy" alt="Scrcpy Wireless Manager memeriksa ADB dan mesin scrcpy saat pertama dibuka"></div>
+          <h3>Scrcpy Wireless Manager</h3>
+          <p>Aplikasi desktop untuk mengelola Android nirkabel, lengkap dengan pemasangan otomatis.</p>
+          <p class="alat">Tauri v2, Vue 3, Rust</p>
+          <a class="btn" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">Lihat Scrcpy Manager <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+        </article>
+        <article class="kartu">
+          <div class="layar"><img src="assets/yomu.webp" width="900" height="583" loading="lazy" alt="Pilihan penyedia DNS over HTTPS di pengaturan Yomu"></div>
+          <h3>Yomu</h3>
+          <p>Pembaca manga Android, fork dari Mihon. Saya menambahkan DNS aman untuk sumber yang diblokir.</p>
+          <p class="alat">Kotlin, Jetpack Compose</p>
+          <a class="btn" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">Lihat Yomu <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+        </article>
+      </div>
     </div>
-
-    <p class="status rise d3"><span class="dot" aria-hidden="true"></span>Saat ini aktif membuat konten di YouTube, TikTok, Instagram, dan Facebook</p>
-
-    <ul class="chips rise d4" aria-label="Terbuka untuk">
-      <li>Kerja full-time</li>
-      <li>Remote</li>
-      <li>Freelance &amp; proyek klien</li>
-      <li>IT support &amp; perbaikan ATM</li>
-      <li>Aplikasi web</li>
-    </ul>
   </section>
 
-  <a class="row primary rise d4" href="https://www.linkedin.com/in/agus-nur-iman-4a3066404/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=profil">
-    <span class="row-main"><span class="row-title">LinkedIn<span class="row-sub">Pengalaman kerja dan jaringan profesional</span></span></span>
-    <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a>
-
-  <h2 class="rise d4"><span>Konten</span><span>04</span></h2>
-  <div class="list rise d4">
-    <a class="row" href="https://www.youtube.com/@HaiHistory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
-      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><span class="row-title">YouTube<span class="row-sub">@HaiHistory</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://www.tiktok.com/@hyhstory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
-      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 3c.4 2.6 2.1 4.2 4.6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="row-title">TikTok<span class="row-sub">@hyhstory</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://www.instagram.com/hy.history/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
-      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="row-title">Instagram<span class="row-sub">@hy.history</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://web.facebook.com/profile.php?id=61597615502358&amp;utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten">
-      <span class="row-main"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8.1v3h2.5V21z" fill="currentColor"/></svg></span><span class="row-title">Facebook<span class="row-sub">Hy History</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
+  <div class="jalan" role="region" aria-label="Keahlian">
+    <div class="rel">
+      <ul><li>Perbaikan ATM</li><li>IT support</li><li>Jaringan</li><li>Komputer dan laptop</li><li>CCTV</li><li>Server</li><li>Aplikasi web</li><li>Aplikasi desktop</li><li>Aplikasi Android</li></ul>
+    </div>
   </div>
 
-  <h2 class="rise d4"><span>Proyek</span><span>03</span></h2>
-  <div class="list rise d4">
-    <a class="row" href="https://gonip.vercel.app/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-      <span class="row-main"><span class="row-title">GoNIP<span class="row-sub">Simulasi ujian SKD CPNS, 1.100 soal (Next.js, PostgreSQL)</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://github.com/agusnuriman/scrcpy-gui?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-      <span class="row-main"><span class="row-title">Scrcpy Wireless Manager<span class="row-sub">Aplikasi desktop untuk kelola Android nirkabel (Tauri v2, Vue 3)</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">
-      <span class="row-main"><span class="row-title">Yomu<span class="row-sub">Pembaca manga Android, fork dari Mihon (Kotlin)</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-  </div>
+  <section>
+    <div class="wrap">
+      <h2>Pengalaman</h2>
+      <div class="kerja">
+        <dl class="angka">
+          <div><dt>unit ATM yang pernah saya kelola layanannya</dt><dd data-angka="263">263</dd></div>
+          <div><dt>toko Indomaret yang saya pasangi modem Fortinet</dt><dd data-angka="145">145</dd></div>
+          <div><dt>item greenpart aktif yang saya kelola di workshop</dt><dd data-angka="2423">2.423</dd></div>
+        </dl>
+        <ol class="riwayat">
+          <li><h3>Teknisi Workshop</h3><p class="muted">PT Swadharma Sarana Informatika, 2022 sampai 2026</p><p>Memperbaiki suku cadang ATM, mengelola stok, dan membangun aplikasi logistik internal.</p></li>
+          <li><h3>Customer Relationship Management</h3><p class="muted">UD Mulia Jaya Motor (Honda), 2019 sampai 2020</p><p>Menghubungi calon pelanggan dan mengingatkan jadwal servis.</p></li>
+          <li><h3>Staf IT Support</h3><p class="muted">RS Khusus Ibu dan Anak Annisa, 2017</p><p>Menangani sistem informasi rumah sakit dan merawat komputer.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-  <h2 class="rise d4"><span>Kontak &amp; kerja sama</span><span>02</span></h2>
-  <div class="list rise d4">
-    <a class="row" href="mailto:imnnra@gmail.com">
-      <span class="row-main"><span class="row-title">Email<span class="row-sub">imnnra@gmail.com</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-    <a class="row" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">
-      <span class="row-main"><span class="row-title">WhatsApp<span class="row-sub">Diskusi kebutuhan perbaikan, IT, atau aplikasi</span></span></span>
-      <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
-  </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Konten</h2>
+      <p class="muted" style="margin-top:12px">Saya juga aktif membuat konten di empat kanal ini.</p>
+      <ul class="kanal">
+        <li><a class="btn" href="https://www.youtube.com/@HaiHistory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten"><svg class="px" data-px="youtube" aria-hidden="true"></svg><span>YouTube<small>@HaiHistory</small></span><svg class="px panah" data-px="panah" aria-hidden="true"></svg></a></li>
+        <li><a class="btn" href="https://www.tiktok.com/@hyhstory?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten"><svg class="px" data-px="tiktok" aria-hidden="true"></svg><span>TikTok<small>@hyhstory</small></span><svg class="px panah" data-px="panah" aria-hidden="true"></svg></a></li>
+        <li><a class="btn" href="https://www.instagram.com/hy.history/?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten"><svg class="px" data-px="instagram" aria-hidden="true"></svg><span>Instagram<small>@hy.history</small></span><svg class="px panah" data-px="panah" aria-hidden="true"></svg></a></li>
+        <li><a class="btn" href="https://web.facebook.com/profile.php?id=61597615502358&amp;utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=konten"><svg class="px" data-px="facebook" aria-hidden="true"></svg><span>Facebook<small>Hy History</small></span><svg class="px panah" data-px="panah" aria-hidden="true"></svg></a></li>
+      </ul>
+    </div>
+  </section>
 
-  <footer>
-    <span>© 2026 Agus Nur Iman</span>
-    <span>Banjarmasin</span>
-  </footer>
+  <section class="kontak">
+    <div class="wrap">
+      <h2>Ada yang perlu diperbaiki atau dibangun?</h2>
+      <p>Saya terbuka untuk kerja penuh waktu, remote, freelance, dan proyek klien. Email saya <a href="mailto:imnnra@gmail.com">imnnra@gmail.com</a>.</p>
+      <div class="aksi">
+        <a class="btn gold" href="https://wa.me/6285157728494?text=Halo%20Agus%2C%20saya%20lihat%20profil%20Anda">Chat WhatsApp <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+        <a class="btn" href="mailto:imnnra@gmail.com">Kirim email <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+        <button class="btn" id="salin" type="button" hidden>Salin email</button>
+      </div>
+      <span id="kabar" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span>
+    </div>
+  </section>
 </main>
+
+<footer><div class="wrap"><span>© 2026 Agus Nur Iman</span><span>Banjarmasin</span></div></footer>
+<canvas id="bekantan" width="22" height="26" aria-hidden="true" hidden></canvas>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
 <script>
-  document.querySelectorAll('a.row').forEach(function (el) {
-    el.addEventListener('pointerdown', function (e) {
-      var r = el.getBoundingClientRect();
-      var size = Math.max(r.width, r.height) * 1.1;
-      var s = document.createElement('span');
-      s.className = 'ripple';
-      s.style.width = s.style.height = size + 'px';
-      s.style.left = (e.clientX - r.left - size / 2) + 'px';
-      s.style.top = (e.clientY - r.top - size / 2) + 'px';
-      el.appendChild(s);
-      setTimeout(function () { s.remove(); }, 720);
-    });
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- Ikon piksel ---------- */
+  var IKON = {
+    panah: ["....##....", "....###...", ".....###..", "#########.", "##########", "#########.", ".....###..", "....###...", "....##...."],
+    turun: ["...###...", "...###...", "...###...", "...###...", "#########", ".#######.", "..#####..", "...###...", "....#...."],
+    youtube: [".##########.", "############", "####..######", "####....####", "####.....###", "####....####", "####..######", "############", ".##########."],
+    tiktok: ["......##...", "......##...", "......####.", "......#####", "......##.##", "......##...", "..######...", ".##...##...", ".##...##...", ".##...##...", "..#####...."],
+    instagram: [".##########.", "##........##", "#.......##.#", "#...####...#", "#..##..##..#", "#..#....#..#", "#..#....#..#", "#..##..##..#", "#...####...#", "#..........#", "##........##", ".##########."],
+    facebook: ["...####", "..##...", "..##...", "######.", "######.", "..##...", "..##...", "..##...", "..##...", "..##..."]
+  };
+  $$("svg[data-px]").forEach(function (s) {
+    var g = IKON[s.dataset.px], n = Math.max(g.length, g[0].length), d = "";
+    var ox = (n - g[0].length) / 2, oy = (n - g.length) / 2;
+    g.forEach(function (r, y) { r.replace(/#+/g, function (m, x) { d += "M" + (x + ox) + " " + (y + oy) + "h" + m.length + "v1h-" + m.length + "z"; }); });
+    s.setAttribute("viewBox", "0 0 " + n + " " + n);
+    s.innerHTML = '<path d="' + d + '"/>';
   });
+
+  /* ---------- Salin email ---------- */
+  var salin = $("#salin"), waktuSalin;
+  if (navigator.clipboard) {
+    salin.hidden = false;
+    salin.style.minWidth = "9.5rem";
+    salin.addEventListener("click", function () {
+      navigator.clipboard.writeText("imnnra@gmail.com").then(function () { return ["Tersalin", "Email tersalin"]; }, function () { return ["Gagal menyalin", "Email gagal disalin"]; }).then(function (t) {
+        salin.textContent = t[0]; $("#kabar").textContent = t[1];
+        clearTimeout(waktuSalin);
+        waktuSalin = setTimeout(function () { salin.textContent = "Salin email"; $("#kabar").textContent = ""; }, 2000);
+      });
+    });
+  }
+
+  var kurangi = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var jeda = false;
+  try { jeda = localStorage.getItem("jeda") === "1"; } catch (e) {}
+  var bergerak = function () { return !kurangi && !jeda && !document.hidden; };
+
+  /* ---------- Sungai Banjarmasin pada malam hari ---------- */
+  var sungai = $("#sungai"), c = sungai.getContext("2d"), W, H, AIR, langit, bangunan, bintang, riak, kunang;
+  var tetikus = { x: .5, y: .5, sx: -999, sy: -999 }, geser = 0, waktu = 0;
+  var acak = function (n) { var v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  var kanvas = function (w, h) { var k = document.createElement("canvas"); k.width = w; k.height = h; return k; };
+  var BAND = ["#0f1621", "#111b28", "#132230", "#162a38", "#1a3340", "#204049"];
+
+  function rumah(g, x, w, t) {
+    /* Rumah panggung beratap bubungan tinggi. */
+    var dasar = AIR - 5, i;
+    g.fillStyle = "#0b141d";
+    for (i = 2; i < w; i += 5) g.fillRect(x + i, dasar, 1, 8);
+    g.fillRect(x - 1, dasar - 1, w + 2, 2);
+    g.fillStyle = "#13212c"; g.fillRect(x, dasar - 9, w, 8);
+    g.fillStyle = "#0b141d";
+    for (i = 0; i < 4; i++) g.fillRect(x - 2 + i * 2, dasar - 10 - i, w + 4 - i * 4, 1);
+    var cw = Math.floor(w * .42), cx = x + Math.floor((w - cw) / 2);
+    for (i = 0; i < t; i++) { var s = Math.floor(i * cw / 2.3 / t); g.fillRect(cx + s, dasar - 13 - i, cw - s * 2, 1); }
+    g.fillRect(cx + Math.floor(cw / 2.3) - 1, dasar - 14 - t, 1, 3);
+    g.fillRect(cx + cw - Math.floor(cw / 2.3), dasar - 14 - t, 1, 3);
+    var jendela = [];
+    for (i = 3; i < w - 3; i += 6) if (acak(x + i) > .3) { g.fillStyle = "#e8b95f"; g.fillRect(x + i, dasar - 6, 2, 3); jendela.push(x + i); }
+    return jendela;
+  }
+
+  var lampu = [], teks = [];
+  /* Bintang dan kunang-kunang menjauhi teks supaya tetap mudah dibaca. */
+  function diTeks(x, y) { for (var i = 0; i < teks.length; i++) { var t = teks[i]; if (x > t[0] && x < t[2] && y > t[1] && y < t[3]) return true; } return false; }
+  function susun() {
+    var b = sungai.getBoundingClientRect(), skala = b.width < 700 ? 3 : 4, i, x, y;
+    W = sungai.width = Math.ceil(b.width / skala); H = sungai.height = Math.ceil(b.height / skala);
+    AIR = Math.round(H * .8);
+    teks = $$(".hero h1, .hero .lede, .hero .aksi, .ada").map(function (el) { var q = document.createRange(); q.selectNodeContents(el); q = q.getBoundingClientRect(); return [(q.left - b.left) / skala - 3, (q.top - b.top) / skala - 3, (q.right - b.left) / skala + 3, (q.bottom - b.top) / skala + 3]; });
+    langit = kanvas(W, H); var g = langit.getContext("2d");
+    var tinggi = AIR / BAND.length;
+    for (y = 0; y < AIR; y++) {
+      var k = y / tinggi, n = Math.min(BAND.length - 1, Math.floor(k)), sisa = k - n;
+      g.fillStyle = BAND[n]; g.fillRect(0, y, W, 1);
+      if (n < BAND.length - 1 && sisa > .6) { g.fillStyle = BAND[n + 1]; for (x = y % 2 * (sisa > .8 ? 1 : 2); x < W; x += sisa > .8 ? 2 : 4) g.fillRect(x, y, 1, 1); }
+    }
+    var AIRW = ["#1b3a44", "#18323d", "#152a35", "#12212c", "#0f1621"];
+    for (y = AIR; y < H; y++) { g.fillStyle = AIRW[Math.min(4, Math.floor((y - AIR) / (H - AIR) * 5))]; g.fillRect(0, y, W, 1); }
+
+    bangunan = kanvas(W + 24, H); g = bangunan.getContext("2d");
+    for (x = 0; x < W + 24; x++) { var t = 7 + Math.floor(5 * Math.sin(x / 19) + 3 * Math.sin(x / 7.3) + acak(Math.floor(x / 3)) * 4); g.fillStyle = "#14272f"; g.fillRect(x, AIR - t, 1, t + 1); }
+    lampu = []; x = W < 200 ? 14 : Math.round(Math.max(W * .38, teks[1][2] + 22)); i = 0;
+    while (x < W - 10) { var w = 30 + Math.floor(acak(i + 3) * 16); lampu = lampu.concat(rumah(g, x, w, 12 + Math.floor(acak(i + 9) * 7))); x += w + 9 + Math.floor(acak(i + 5) * 18); i++; }
+
+    bintang = []; for (i = 0; i < W * AIR / 520; i++) bintang.push([Math.floor(acak(i) * W), Math.floor(acak(i + 500) * AIR * .72), acak(i + 900) * 9, acak(i + 70) > .86]);
+    riak = []; for (i = 0; i < W * (H - AIR) / 130; i++) riak.push([acak(i + 40) * W, AIR + 2 + Math.floor(Math.pow(acak(i + 80), 1.2) * (H - AIR - 3)), 3 + Math.floor(acak(i + 20) * 7), acak(i + 60) * 7]);
+    kunang = []; for (i = 0; i < 16; i++) kunang.push({ x: acak(i + 11) * W, y: AIR * (.45 + acak(i + 31) * .5), f: acak(i + 51) * 7 });
+  }
+
+  function lukis() {
+    var i, s, a;
+    c.drawImage(langit, 0, 0);
+    for (i = 0; i < bintang.length; i++) { s = bintang[i]; if (diTeks(s[0], s[1])) continue; a = Math.sin(waktu * .9 + s[2]); c.fillStyle = a > .55 ? "#ece6d8" : a > -.5 ? "#71838f" : "#3b4c59"; c.fillRect(s[0], s[1], 1, 1); if (s[3] && a > .8) { c.fillStyle = "#71838f"; c.fillRect(s[0] - 1, s[1], 1, 1); c.fillRect(s[0] + 1, s[1], 1, 1); c.fillRect(s[0], s[1] - 1, 1, 1); c.fillRect(s[0], s[1] + 1, 1, 1); } }
+    var r = W < 200 ? 8 : 13, bx = Math.round(W * (W < 200 ? .84 : .8) - geser * 3), by = Math.round(H * (W < 200 ? .17 : .27)), x, y;
+    for (y = -r; y <= r; y++) { x = Math.round(Math.sqrt(r * r - y * y)); c.fillStyle = "#f1e3b9"; c.fillRect(bx - x, by + y, x * 2, 1); }
+    c.fillStyle = "#d9c791"; c.fillRect(bx - 5, by - 4, 4, 3); c.fillRect(bx + 2, by + 2, 5, 4); c.fillRect(bx - 3, by + 5, 2, 2);
+    var gx = Math.round(-12 - geser * 9);
+    c.drawImage(bangunan, gx, 0);
+
+    for (i = 0; i < riak.length; i++) { s = riak[i]; a = Math.sin(waktu * .7 + s[3]); if (a < -.2) continue; c.fillStyle = a > .7 ? "#2f5862" : "#24454f"; c.fillRect(Math.floor((s[0] + waktu * 1.6) % (W + 10)) - 8, s[1], s[2], 1); }
+    for (y = AIR + 1; y < H - 4; y += 2) { a = Math.sin(waktu * 1.3 + y * .8); x = 3 + Math.round((y - AIR) * .22 + a * 2); if (acak(y) > .15) { c.fillStyle = y % 4 ? "#a99d78" : "#6f7768"; c.fillRect(bx - x + Math.round(a), y, x * 2, 1); } }
+    for (i = 0; i < lampu.length; i++) for (y = 0; y < 5; y++) { a = Math.sin(waktu * 1.6 + y * 1.7 + i); c.fillStyle = y < 2 ? "#a97c2f" : "#5b4a2a"; if (a > -.6) c.fillRect(lampu[i] + gx + (a > .5 ? 1 : 0), AIR + 4 + y * 2, 2, 1); }
+
+    /* Jukung dengan lentera */
+    var jx = Math.round((waktu * 3.2 + W * .55) % (W + 60)) - 34, jy = Math.round(AIR + (H - AIR) * .42 + Math.sin(waktu * 1.1));
+    c.fillStyle = "#080e15"; c.fillRect(jx + 2, jy + 2, 28, 1); c.fillRect(jx, jy, 3, 1); c.fillRect(jx + 29, jy, 3, 1); c.fillRect(jx + 1, jy + 1, 30, 1); c.fillRect(jx + 4, jy + 3, 24, 1);
+    c.fillRect(jx + 9, jy - 5, 4, 6); c.fillRect(jx + 10, jy - 7, 2, 2);
+    c.fillStyle = "#c79a4b"; c.fillRect(jx + 7, jy - 7, 8, 1); c.fillRect(jx + 9, jy - 8, 4, 1);
+    c.fillStyle = "#080e15"; c.fillRect(jx + 26, jy - 6, 1, 6); c.fillStyle = "#f3cb7b"; c.fillRect(jx + 25, jy - 7, 3, 3);
+    c.fillStyle = "#7d6231"; c.fillRect(jx + 24 + (Math.sin(waktu * 2) > 0 ? 1 : 0), jy + 5, 4, 1); c.fillRect(jx + 25, jy + 7, 3, 1);
+
+    /* Kunang-kunang mendekat pelan ke tetikus */
+    for (i = 0; i < kunang.length; i++) {
+      s = kunang[i]; s.x += Math.sin(waktu * .8 + s.f) * .22; s.y += Math.cos(waktu * .6 + s.f * 2) * .16;
+      var dx = tetikus.sx - s.x, dy = tetikus.sy - s.y, j = Math.sqrt(dx * dx + dy * dy);
+      if (j < 60 && j > 8) { s.x += dx / j * .45; s.y += dy / j * .45; }
+      if (s.x < 0) s.x = W; if (s.x > W) s.x = 0; s.y = Math.max(AIR * .3, Math.min(H - 6, s.y));
+      a = Math.sin(waktu * 1.7 + s.f * 3); if (a < -.35 || diTeks(s.x, s.y)) continue;
+      c.fillStyle = a > .35 ? "#ffe7a3" : "#a08a4c"; c.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+    }
+  }
+  susun(); lukis();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { susun(); lukis(); });
+  var lebar = innerWidth;
+  addEventListener("resize", function () { if (innerWidth === lebar && Math.abs(sungai.clientHeight / (sungai.clientWidth / W) - H) < 2) return; lebar = innerWidth; susun(); lukis(); });
+
+  /* Tanpa GSAP halaman tetap utuh, hanya diam. */
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* ---------- Bekantan ---------- */
+  var WARNA = { R: "#8a4424", O: "#c97a3d", T: "#eebd8c", N: "#d98a6a", G: "#a9a59b", W: "#f0dfc2", K: "#1b120c" };
+  var GAYA = {
+    duduk: [
+      "........RRRRR.........", ".......RRRRRRR........", ".......RRTTTTT........", ".......ORTTKTT........", ".......OOTTTTNN.......", ".......OOOTTTNNN......", "......OOOOTTTNNN......", ".....OOOOOOTT.NN......", "....OOOOOOWWO.........", "....OOOOOWWWOO........", "....OOOOOWWWGO........", "GG..OOOOOWWWGG........", "G...OOOOOOWWWG........", "G...OOOOOOOWWG........", "G...OOOGGGGGWG........", "GG..OOOGGGGGGG........", ".GGGGOOO..GGGGG.......", "....GGGG..GGGGG......."],
+    lari1: [
+      "......................", "G............RRRRR....", "G...........RRRRRRR...", "GG..........RRTTTTT...", ".G..........ORTTKTT...", ".GG...OOOOOOOOTTTTNN..", "..G.OOOOOOOOOOOTTTNNN.", "..GGOOOOOOOOOOOTTTNNN.", "...OOOOOOOOOOOOO..NN..", "...OOOOOOOOOOOO.......", "...OOOOWWWWWOOO.......", "...OOO.WWWW.OOO.......", "..GGG........GG.......", "..GG..........GG......", ".GG............GG.....", ".GGG...........GGG...."],
+    lari2: [
+      ".G...........RRRRR....", ".G..........RRRRRRR...", ".GG.........RRTTTTT...", "..G.........ORTTKTT...", "..G...OOOOOOOOTTTTNN..", "..G.OOOOOOOOOOOTTTNNN.", "..GGOOOOOOOOOOOTTTNNN.", "...OOOOOOOOOOOOO..NN..", "...OOOOOOOOOOOO.......", "...OOOOWWWWWOOO.......", "...OOO.WWWW.OOO.......", "....GG......GG........", ".....GG....GG.........", "......GG..GG..........", "......GGG.GGG.........", "......................"],
+    tidur: [
+      "..........RRRRR.......", "....OOOOOORRRRRRR.....", "...OOOOOOORRTTTTT.....", "..OOOOOOOOORTKKTT.....", "..OOOOOOOOOOTTTTNN....", "..OOOOOOOOOOOTTTNNN...", "GGOOOOWWWWOOOOTTNNN...", "G.GGGGGGGGGGGGGG.NN...", "GGGGGGG..GGGGGGG......"]
+  };
+  GAYA.kedip = GAYA.duduk.map(function (r, i) { return i === 3 ? r.replace("K", "R") : r; });
+  var LEMBAR = {};
+  Object.keys(GAYA).forEach(function (n) {
+    var k = kanvas(22, 26), g = k.getContext("2d"), atas = 26 - GAYA[n].length;
+    GAYA[n].forEach(function (r, y) { for (var x = 0; x < r.length; x++) if (WARNA[r[x]]) { g.fillStyle = WARNA[r[x]]; g.fillRect(x, y + atas, 1, 1); } });
+    LEMBAR[n] = k;
+  });
+  var bek = $("#bekantan"), bg = bek.getContext("2d"), lombat = { y: 0 }, gambarTerakhir = "";
+  var halus = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var pos = { x: -80, y: innerHeight * .82 }, tuju = { x: innerWidth * (halus ? .56 : .7), y: innerHeight * (halus ? .8 : .86) }, arah = 1, lari = false, diam = 0, seru = 0;
+  bek.hidden = false;
+
+  function gambar(nama, tanda) {
+    var kunci = nama + arah + tanda; if (kunci === gambarTerakhir) return; gambarTerakhir = kunci;
+    bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, 22, 26);
+    if (arah < 0) { bg.translate(22, 0); bg.scale(-1, 1); }
+    bg.drawImage(LEMBAR[nama], 0, 0);
+    bg.setTransform(1, 0, 0, 1, 0, 0);
+    var tx = arah > 0 ? 17 : 2;
+    if (tanda === "!") { bg.fillStyle = "#e8b95f"; bg.fillRect(tx, 1, 2, 4); bg.fillRect(tx, 6, 2, 2); }
+    if (tanda === "z" || tanda === "Z") { bg.fillStyle = "#a3afb8"; var o = tanda === "Z" ? 5 : 9; bg.fillRect(tx - 1, o, 4, 1); bg.fillRect(tx + 1, o + 1, 1, 1); bg.fillRect(tx, o + 2, 1, 1); bg.fillRect(tx - 1, o + 3, 4, 1); }
+  }
+  function letak() { bek.style.transform = "translate3d(" + Math.round(pos.x / 3) * 3 + "px," + Math.round((pos.y + lombat.y) / 3) * 3 + "px,0)"; }
+
+  function langkah(dt) {
+    var maxX = innerWidth - 70, maxY = innerHeight - 82;
+    var tx = Math.max(4, Math.min(maxX, tuju.x)), ty = Math.max(4, Math.min(maxY, tuju.y));
+    var dx = tx - pos.x, dy = ty - pos.y, j = Math.sqrt(dx * dx + dy * dy);
+    if (!lari && j > 46) lari = true;
+    if (lari && j < 5) lari = false;
+    if (lari) {
+      var v = Math.min(j, Math.max(90, Math.min(950, j * 3)) * dt);
+      pos.x += dx / j * v; pos.y += dy / j * v; diam = 0;
+      if (Math.abs(dx) > 6) arah = dx > 0 ? 1 : -1;
+      gambar(Math.floor(waktu * 9) % 2 ? "lari1" : "lari2", seru > 0 ? "!" : "");
+    } else {
+      diam += dt;
+      if (diam > 6) gambar("tidur", Math.floor(waktu * 1.2) % 2 ? "z" : "Z");
+      else gambar(waktu % 3.4 < .14 ? "kedip" : "duduk", seru > 0 ? "!" : "");
+    }
+    seru = Math.max(0, seru - dt); letak();
+  }
+  function loncat(t) { if (!bergerak()) return; diam = 0; seru = .6; gsap.killTweensOf(lombat); gsap.timeline().to(lombat, { y: -(t || 18), duration: .14, ease: "power2.out" }).to(lombat, { y: 0, duration: .18, ease: "power2.in" }); }
+
+  addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    /* Duduk di samping kursor supaya tidak menutupi yang sedang dibaca. */
+    var kiri = e.clientX > innerWidth - 130;
+    tuju.x = e.clientX + (kiri ? -96 : 26); tuju.y = e.clientY + 14;
+    /* Di atas tombol, ia berdiri di bawah tombol itu agar tulisannya tetap terbaca. */
+    var t = e.target.closest && e.target.closest(".btn");
+    if (t) { t = t.getBoundingClientRect(); tuju.x = e.clientX - 33; tuju.y = t.bottom + 84 > innerHeight ? t.top - 84 : t.bottom; }
+    if (diam > 6) diam = 0;
+    var b = sungai.getBoundingClientRect();
+    tetikus.x = e.clientX / innerWidth; tetikus.sx = (e.clientX - b.left) / b.width * W; tetikus.sy = (e.clientY - b.top) / b.height * H;
+  }, { passive: true });
+
+  /* ---------- Tombol: percikan piksel dan reaksi bekantan ---------- */
+  function percik(x, y) {
+    for (var i = 0; i < 10; i++) {
+      var s = document.createElement("i"), a = i / 10 * Math.PI * 2, r = 28 + acak(i + waktu) * 26;
+      s.className = "bit"; s.style.background = ["#e8b95f", "#8fd0a4", "#ece6d8"][i % 3]; document.body.appendChild(s);
+      gsap.fromTo(s, { x: x - 3, y: y - 3 }, { x: x + Math.cos(a) * r, y: y + Math.sin(a) * r + 14, duration: .45, ease: "steps(7)", onComplete: s.remove.bind(s) });
+      gsap.to(s, { opacity: 0, duration: .15, delay: .3 });
+    }
+  }
+  addEventListener("pointerdown", function (e) {
+    if (!bergerak()) return;
+    if (e.pointerType === "touch") { tuju.x = e.clientX - 33; tuju.y = e.clientY + 16; }
+    if (e.target.closest(".btn")) { percik(e.clientX, e.clientY); loncat(27); }
+  }, { passive: true });
+  if (halus) $$(".btn").forEach(function (b) { b.addEventListener("pointerenter", function () { loncat(); }); });
+
+  /* ---------- Putaran utama: gerak 8-bit pada 12 gambar per detik ---------- */
+  var tunda = 0, terlihat = true;
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { terlihat = e[0].isIntersecting; }).observe(sungai);
+  gsap.ticker.add(function (t, ms) {
+    if (!bergerak()) return;
+    var dt = Math.min(ms, 60) / 1000; waktu += dt; langkah(dt);
+    tunda += dt; if (tunda < 1 / 12) return; tunda = 0;
+    geser += ((tetikus.x - .5) * 2 - geser) * .12;
+    if (terlihat) lukis();
+  });
+
+  if (kurangi) { pos.x = innerWidth - 80; pos.y = innerHeight - 90; arah = -1; bek.style.position = "absolute"; pos.y = $(".hero").offsetHeight - 90; gambar("duduk", ""); letak(); return; }
+
+  /* ---------- Teks berjalan ---------- */
+  var rel = $(".rel"), asli = rel.firstElementChild;
+  for (var u = 0; u < 3; u++) { var salinan = asli.cloneNode(true); salinan.setAttribute("aria-hidden", "true"); rel.appendChild(salinan); }
+  var jalan = gsap.to(rel, { xPercent: -25, duration: 32, ease: "none", repeat: -1 });
+  rel.addEventListener("pointerenter", function () { gsap.to(jalan, { timeScale: .25, duration: .4, overwrite: true }); });
+  rel.addEventListener("pointerleave", function () { gsap.to(jalan, { timeScale: 1, duration: .4, overwrite: true }); });
+
+  /* ---------- Jeda ---------- */
+  var tJeda = $("#jeda"); tJeda.hidden = false; tJeda.style.minWidth = "9.6rem";
+  function terapkan() { tJeda.textContent = jeda ? "Putar animasi" : "Jeda animasi"; tJeda.setAttribute("aria-pressed", String(jeda)); jalan.paused(jeda); if (jeda) { pos.x = Math.max(4, pos.x); gambar("duduk", ""); letak(); } }
+  tJeda.addEventListener("click", function () { jeda = !jeda; try { localStorage.setItem("jeda", jeda ? "1" : "0"); } catch (e) {} terapkan(); });
+  terapkan();
+  if (jeda) { pos.x = innerWidth - 80; letak(); return; }
+
+  /* ---------- Pembuka ---------- */
+  var pecah = SplitText.create("#nama", { type: "chars" });
+  gsap.timeline()
+    .from(pecah.chars, { y: 48, opacity: 0, duration: .5, ease: "steps(6)", stagger: { amount: .42, ease: "power2.out" }, onComplete: function () { pecah.revert(); } })
+    .from(".lede", { y: 12, opacity: 0, duration: .5, ease: "power3.out", clearProps: "all" }, .4)
+    .from(".aksi:first-of-type .btn", { opacity: 0, duration: .4, clearProps: "opacity" }, .52);
+
+  /* ---------- Gambar proyek terbuka kotak demi kotak ---------- */
+  $$(".layar").forEach(function (el, n) {
+    var kx = 20, ky = 13, k = kanvas(kx, ky), g = k.getContext("2d"), urut = [], i, sudah = 0, p = { v: 0 };
+    for (i = 0; i < kx * ky; i++) urut.push(i);
+    urut.sort(function (a, b) { return (a % kx + acak(a + n) * 16) - (b % kx + acak(b + n) * 16); });
+    g.fillStyle = "#18222f"; g.fillRect(0, 0, kx, ky); k.setAttribute("aria-hidden", "true"); el.appendChild(k);
+    gsap.to(p, { v: urut.length, duration: .9, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", once: true }, onUpdate: function () { while (sudah < p.v) { g.clearRect(urut[sudah] % kx, Math.floor(urut[sudah] / kx), 1, 1); sudah++; } }, onComplete: function () { k.remove(); } });
+  });
+
+  /* ---------- Angka menghitung naik ---------- */
+  $$("[data-angka]").forEach(function (el) {
+    var akhir = +el.dataset.angka, p = { v: 0 };
+    gsap.to(p, { v: akhir, duration: 1.2, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true }, onUpdate: function () { el.textContent = Math.round(p.v).toLocaleString("id-ID"); } });
+  });
+})();
 </script>
 </body>
 </html>
