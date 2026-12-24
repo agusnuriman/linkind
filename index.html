@@ -38,6 +38,7 @@
     img, canvas { display: block; }
     [hidden] { display: none !important; }
     ::selection { background: var(--gold); color: var(--ink); }
+    #proyek:focus { outline: none; }
     :focus-visible { outline: 3px solid var(--gold); outline-offset: 8px; }
     .wrap { width: min(1080px, 100% - 44px); margin-inline: auto; }
     .muted { color: var(--muted); }
@@ -89,6 +90,20 @@
     .kartu .alat { font-size: .95rem; color: var(--muted); }
     .kartu .btn { margin-top: 24px; }
 
+    /* Foto yang bisa diperbesar */
+    .foto { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .foto .px { position: absolute; right: 0; bottom: 0; box-sizing: content-box; padding: 12px; background: var(--surface); color: var(--gold); }
+    #lihat { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 13 20 / .98); color: var(--text); overflow: hidden; transition: opacity 200ms var(--ease-out); }
+    #lihat::backdrop { background: none; }
+    @starting-style { #lihat[open] { opacity: 0; } }
+    #meja { position: absolute; inset: 0 0 88px; display: grid; place-items: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #meja img { flex: none; max-width: none; cursor: zoom-in; transition: transform 200ms var(--ease-out); }
+    #meja.dekat img { cursor: grab; }
+    #meja.geser img { cursor: grabbing; transition: none; }
+    .alat-foto { position: absolute; inset: auto 0 0; height: 88px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .alat-foto output { min-width: 4.2ch; text-align: center; font: 400 1.5rem/1 var(--pixel); font-variant-numeric: tabular-nums; }
+    .alat-foto .btn { padding-inline: 14px; }
+
     /* Teks berjalan */
     .jalan { overflow: hidden; background: var(--surface); box-shadow: 0 calc(var(--px) * -1) 0 var(--line), 0 var(--px) 0 var(--line); }
     .rel { display: flex; width: max-content; }
@@ -139,6 +154,7 @@
     @media (max-width: 520px) { .kanal { grid-template-columns: minmax(0, 1fr); } }
     @media (prefers-reduced-motion: reduce) {
       .btn, .btn .px, .layar { transition: background-color 160ms ease; }
+      #meja img { transition: none; }
       .btn:hover .px, .kartu:hover .layar { transform: none !important; }
       .rel { width: auto; }
       .rel ul { flex-wrap: wrap; row-gap: 14px; padding-inline: 22px; }
@@ -147,6 +163,7 @@
   </style>
 </head>
 <body>
+<div id="bungkus"><div id="isi">
 <header class="top">
   <div class="wrap">
     <span class="ada"><i aria-hidden="true"></i>Tersedia untuk kerja</span>
@@ -167,7 +184,7 @@
     </div>
   </div>
 
-  <section id="proyek">
+  <section id="proyek" tabindex="-1">
     <div class="wrap">
       <h2>Proyek</h2>
       <div class="proyek">
@@ -193,6 +210,20 @@
           <p>Pembaca manga Android, fork dari Mihon. Saya menambahkan DNS aman untuk sumber yang diblokir.</p>
           <p class="alat">Kotlin, Jetpack Compose</p>
           <a class="btn" href="https://github.com/agusnuriman/yomu?utm_source=linkind&amp;utm_medium=bio&amp;utm_campaign=proyek">Lihat Yomu <svg class="px panah" data-px="panah" aria-hidden="true"></svg></a>
+        </article>
+        <article class="kartu">
+          <div class="layar"><img src="assets/logistik.webp" width="996" height="645" loading="lazy" alt="Detail pesanan barang: tahap pengiriman, gudang pengirim, dan daftar barang yang dipesan"></div>
+          <h3>Sistem Logistik Workshop</h3>
+          <p>Mencatat stok, pesanan, pemakaian, dan perbaikan suku cadang untuk beberapa cabang, termasuk perjalanan dinas teknisi.</p>
+          <p class="alat">Laravel, Vue 3, PostgreSQL</p>
+          <p class="alat">Dibuat untuk kantor saya dulu, jadi kodenya tidak dibuka.</p>
+        </article>
+        <article class="kartu">
+          <div class="layar"><img src="assets/dingnis.webp" width="1800" height="1167" loading="lazy" alt="Layar kasir Dingnis Coffee: daftar menu dengan sisa stok dan keranjang pesanan"></div>
+          <h3>Kasir Dingnis Coffee</h3>
+          <p>Kasir dan inventaris untuk kedai kopi. Setiap penjualan memotong stok bahan sesuai resep, dan uang laci dicocokkan saat tutup shift.</p>
+          <p class="alat">TypeScript, React, Fastify, PostgreSQL</p>
+          <p class="alat">Dibuat untuk usaha orang lain, jadi kodenya tidak dibuka.</p>
         </article>
       </div>
     </div>
@@ -250,10 +281,21 @@
 </main>
 
 <footer><div class="wrap"><span>© 2026 Agus Nur Iman</span><span>Banjarmasin</span></div></footer>
+</div></div>
+<dialog id="lihat" aria-label="Foto proyek">
+  <div id="meja"><img alt="" draggable="false"></div>
+  <div class="alat-foto">
+    <button class="btn" type="button" data-zoom="-1" aria-label="Perkecil"><svg class="px" data-px="kurang" aria-hidden="true"></svg></button>
+    <output>100%</output>
+    <button class="btn" type="button" data-zoom="1" aria-label="Perbesar"><svg class="px" data-px="tambah" aria-hidden="true"></svg></button>
+    <button class="btn gold" type="button" data-zoom="0">Tutup</button>
+  </div>
+</dialog>
 <canvas id="bekantan" width="22" height="26" aria-hidden="true" hidden></canvas>
 
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/ScrollSmoother.min.js"></script>
 <script src="assets/SplitText.min.js"></script>
 <script>
 (function () {
@@ -261,8 +303,19 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
+  /* ---------- Foto proyek menjadi tombol ---------- */
+  $$(".layar img").forEach(function (f) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "foto"; b.setAttribute("aria-label", "Perbesar foto. " + f.alt);
+    f.parentNode.insertBefore(b, f); b.appendChild(f);
+    b.insertAdjacentHTML("beforeend", '<svg class="px" data-px="tambah" aria-hidden="true"></svg>');
+    b.addEventListener("click", function () { bukaFoto(f); });
+  });
+
   /* ---------- Ikon piksel ---------- */
   var IKON = {
+    tambah: ["...##...", "...##...", "...##...", "########", "########", "...##...", "...##...", "...##..."],
+    kurang: ["########", "########"],
     panah: ["....##....", "....###...", ".....###..", "#########.", "##########", "#########.", ".....###..", "....###...", "....##...."],
     turun: ["...###...", "...###...", "...###...", "...###...", "#########", ".#######.", "..#####..", "...###...", "....#...."],
     youtube: [".##########.", "############", "####..######", "####....####", "####.....###", "####....####", "####..######", "############", ".##########."],
@@ -277,6 +330,64 @@
     s.setAttribute("viewBox", "0 0 " + n + " " + n);
     s.innerHTML = '<path d="' + d + '"/>';
   });
+
+  /* ---------- Lihat foto: perbesar, perkecil, geser ---------- */
+  var lihat = $("#lihat"), meja = $("#meja"), foto = $("#meja img"), z = { k: 1, x: 0, y: 0 }, jari = {}, jauh = 0;
+  function ukur() {
+    var n = foto.naturalWidth || 1, r = n / (foto.naturalHeight || 1);
+    foto.style.width = Math.min(meja.clientWidth - 24, (meja.clientHeight - 24) * r, n * 1.6) + "px";
+    zoom(1, 0, 0);
+  }
+  function taruh() {
+    var bx = Math.max(0, (foto.offsetWidth * z.k - meja.clientWidth) / 2), by = Math.max(0, (foto.offsetHeight * z.k - meja.clientHeight) / 2);
+    z.x = Math.max(-bx, Math.min(bx, z.x)); z.y = Math.max(-by, Math.min(by, z.y));
+    foto.style.transform = "translate(" + z.x + "px," + z.y + "px) scale(" + z.k + ")";
+    meja.classList.toggle("dekat", z.k > 1);
+    $("#lihat output").textContent = Math.round(z.k * 100) + "%";
+  }
+  /* Titik (px, py) dihitung dari tengah meja dan tetap di tempatnya saat skala berubah. */
+  function zoom(k, px, py) { k = Math.max(1, Math.min(5, k)); z.x = px - (px - z.x) * k / z.k; z.y = py - (py - z.y) * k / z.k; z.k = k; taruh(); }
+  function titik(e) { var b = meja.getBoundingClientRect(); return { x: e.clientX - b.left - b.width / 2, y: e.clientY - b.top - b.height / 2 }; }
+  function bukaFoto(f) {
+    foto.onload = ukur; foto.src = f.currentSrc || f.src; foto.alt = f.alt;
+    lihat.showModal(); ukur();
+  }
+  addEventListener("resize", function () { if (lihat.open) ukur(); });
+  $$("[data-zoom]").forEach(function (b) { b.addEventListener("click", function () { var a = +b.dataset.zoom; if (a) zoom(z.k * (a > 0 ? 1.5 : 1 / 1.5), 0, 0); else lihat.close(); }); });
+  lihat.addEventListener("wheel", function (e) { e.preventDefault(); var t = titik(e), d = e.deltaY * (e.deltaMode === 1 ? 33 : 1); zoom(z.k * Math.exp(-Math.max(-150, Math.min(150, d)) * (e.ctrlKey ? .01 : .0025)), t.x, t.y); }, { passive: false });
+  lihat.addEventListener("keydown", function (e) {
+    var g = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+    if (e.ctrlKey || e.metaKey) return;
+    if (g) { z.x += g[0]; z.y += g[1]; taruh(); }
+    else if (e.key === "+" || e.key === "=") zoom(z.k * 1.5, 0, 0);
+    else if (e.key === "-") zoom(z.k / 1.5, 0, 0);
+    else if (e.key === "0") zoom(1, 0, 0);
+    else if (!/^(Page|Home|End)/.test(e.key)) return;
+    e.preventDefault();
+  });
+  meja.addEventListener("pointerdown", function (e) { if (e.button) return; if (!Object.keys(jari).length) jauh = 0; else jauh = 99; jari[e.pointerId] = titik(e); meja.setPointerCapture(e.pointerId); });
+  meja.addEventListener("pointermove", function (e) {
+    var a = jari[e.pointerId]; if (!a) return;
+    var t = titik(e), id = Object.keys(jari).filter(function (i) { return i !== String(e.pointerId); })[0];
+    jauh += Math.abs(t.x - a.x) + Math.abs(t.y - a.y); if (jauh > 6) meja.classList.add("geser");
+    if (id) {
+      var o = jari[id], l0 = Math.hypot(a.x - o.x, a.y - o.y) || 1;
+      z.x += (t.x - a.x) / 2; z.y += (t.y - a.y) / 2;
+      zoom(z.k * Math.hypot(t.x - o.x, t.y - o.y) / l0, (t.x + o.x) / 2, (t.y + o.y) / 2);
+    } else { z.x += t.x - a.x; z.y += t.y - a.y; taruh(); }
+    jari[e.pointerId] = t;
+  });
+  function lepas(e) {
+    if (!jari[e.pointerId]) return;
+    delete jari[e.pointerId]; if (Object.keys(jari).length) return;
+    meja.classList.remove("geser");
+    if (e.type !== "pointerup" || jauh > 6) return;
+    /* Ketukan: di foto memperbesar atau mengembalikan, di luar foto menutup. */
+    var b = foto.getBoundingClientRect(), t = titik(e);
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) lihat.close();
+    else zoom(z.k > 1 ? 1 : 2.5, t.x, t.y);
+  }
+  meja.addEventListener("pointerup", lepas); meja.addEventListener("pointercancel", lepas);
 
   /* ---------- Salin email ---------- */
   var salin = $("#salin"), waktuSalin;
@@ -389,7 +500,7 @@
 
   /* Tanpa GSAP halaman tetap utuh, hanya diam. */
   if (!window.gsap) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
   /* ---------- Bekantan ---------- */
   var WARNA = { R: "#8a4424", O: "#c97a3d", T: "#eebd8c", N: "#d98a6a", G: "#a9a59b", W: "#f0dfc2", K: "#1b120c" };
@@ -496,9 +607,26 @@
   rel.addEventListener("pointerenter", function () { gsap.to(jalan, { timeScale: .25, duration: .4, overwrite: true }); });
   rel.addEventListener("pointerleave", function () { gsap.to(jalan, { timeScale: 1, duration: .4, overwrite: true }); });
 
+  /* ---------- Gulir halus: roda tetikus meluncur, layar sentuh tetap bawaan ---------- */
+  var gulir, luncur;
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var ke = $(a.getAttribute("href")); if (!gulir || jeda || !ke) return;
+      e.preventDefault();
+      if (luncur) luncur.kill();
+      /* Gulir jendelanya, bukan gulir.scrollTop: penyetel itu menelan putaran roda pertama sesudahnya. */
+      var p = { y: scrollY };
+      luncur = gsap.to(p, { y: gulir.offset(ke, "top top"), duration: 1.2, ease: "power2.inOut", onUpdate: function () { scrollTo(0, p.y); }, onComplete: function () { ke.focus({ preventScroll: true }); } });
+    });
+  });
+  /* Tautan langsung ke bagian: hitung ulang setelah halaman dibungkus. */
+  addEventListener("load", function () { var ke = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (ke && gulir) setTimeout(function () { scrollTo(0, gulir.offset(ke, "top top")); }, 50); });
+  /* Pengunjung selalu bisa mengambil alih di tengah jalan. */
+  ["wheel", "touchstart", "keydown"].forEach(function (n) { addEventListener(n, function () { if (luncur) luncur.kill(); }, { passive: true }); });
+
   /* ---------- Jeda ---------- */
   var tJeda = $("#jeda"); tJeda.hidden = false; tJeda.style.minWidth = "9.6rem";
-  function terapkan() { tJeda.textContent = jeda ? "Putar animasi" : "Jeda animasi"; tJeda.setAttribute("aria-pressed", String(jeda)); jalan.paused(jeda); if (jeda) { pos.x = Math.max(4, pos.x); gambar("duduk", ""); letak(); } }
+  function terapkan() { tJeda.textContent = jeda ? "Putar animasi" : "Jeda animasi"; tJeda.setAttribute("aria-pressed", String(jeda)); jalan.paused(jeda); if (gulir) gulir.smooth(jeda ? 0 : 1.2); else if (!jeda) gulir = ScrollSmoother.create({ wrapper: "#bungkus", content: "#isi", smooth: 1.2 }); if (jeda) { pos.x = Math.max(4, pos.x); gambar("duduk", ""); letak(); } }
   tJeda.addEventListener("click", function () { jeda = !jeda; try { localStorage.setItem("jeda", jeda ? "1" : "0"); } catch (e) {} terapkan(); });
   terapkan();
   if (jeda) { pos.x = innerWidth - 80; letak(); return; }
@@ -509,6 +637,12 @@
     .from(pecah.chars, { y: 48, opacity: 0, duration: .5, ease: "steps(6)", stagger: { amount: .42, ease: "power2.out" }, onComplete: function () { pecah.revert(); } })
     .from(".lede", { y: 12, opacity: 0, duration: .5, ease: "power3.out", clearProps: "all" }, .4)
     .from(".aksi:first-of-type .btn", { opacity: 0, duration: .4, clearProps: "opacity" }, .52);
+
+  /* ---------- Gerak berlapis mengikuti gulir ---------- */
+  gsap.to(sungai, { yPercent: 24, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  $$(".kartu, .riwayat li, .kanal li").forEach(function (el) {
+    gsap.from(el, { y: el.offsetLeft > el.parentNode.offsetLeft + 10 ? 110 : 64, ease: "power2.out", scrollTrigger: { trigger: el, start: "top bottom", end: "clamp(top 55%)", scrub: true } });
+  });
 
   /* ---------- Gambar proyek terbuka kotak demi kotak ---------- */
   $$(".layar").forEach(function (el, n) {
